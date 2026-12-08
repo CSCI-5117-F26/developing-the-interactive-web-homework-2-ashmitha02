@@ -21,8 +21,9 @@ export const auth = betterAuth({
   baseURL: BETTER_AUTH_URL,
 
   trustedOrigins: [
-    'http://localhost:5173'
-  ],
+  'http://localhost:5173',
+  'https://developing-the-interactive-web-home-peach.vercel.app'
+],
 
   socialProviders: {
     google: {
