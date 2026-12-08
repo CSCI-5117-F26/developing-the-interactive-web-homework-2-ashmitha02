@@ -7,14 +7,22 @@
   <title>DoneDash - Page Not Found</title>
 </svelte:head>
 
-<h1>Oops! Page Not Found</h1>
+<div class="error-page">
+  <div class="error-card">
+    <div class="error-icon">!</div>
 
-<p>The page you're looking for doesn't exist.</p>
+    <h1>Oops!</h1>
 
-{#if page.status === 404}
-  <p>We couldn't find what you were looking for.</p>
-{:else}
-  <p>Something went wrong.</p>
-{/if}
+    {#if page.status === 404}
+      <h2>Page Not Found</h2>
+      <p>The page you're looking for doesn't exist or may have been moved.</p>
+    {:else}
+      <h2>Something went wrong</h2>
+      <p>We couldn't load this page. Please try again.</p>
+    {/if}
 
-<a href="/todos">Back to My Tasks</a>
+    <a href="/todos" class="pure-button pure-button-primary">
+      Back to My Tasks
+    </a>
+  </div>
+</div>

@@ -14,10 +14,25 @@
   <title>DoneDash - Sign In</title>
 </svelte:head>
 
-<h1>Welcome to DoneDash</h1>
+<div class="signin-page">
+  <div class="signin-card">
+    <div class="signin-icon">✓</div>
 
-<p>Organise your tasks and get things done.</p>
+    <h1>DoneDash</h1>
 
-<button onclick={signInWithGoogle}>
-  Continue with Google
-</button>
+    <h2>Welcome!</h2>
+
+    <p>
+      Keep your tasks organised, stay focused, and get things done.
+    </p>
+
+    <button
+      class="pure-button pure-button-primary signin-button"
+      onclick={signInWithGoogle}
+    >
+      Continue with Google
+    </button>
+
+    <p class="signin-footer">A simpler way to stay organised.</p>
+  </div>
+</div>

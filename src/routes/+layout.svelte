@@ -1,11 +1,15 @@
-<script>
-	import favicon from '#lib/assets/favicon.svg';
 
-	let { children } = $props();
+<script>
+  import favicon from '#lib/assets/favicon.svg';
+  import 'purecss/build/pure-min.css';
+  import './app.css';
+
+  let { children } = $props();
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+  <link rel="icon" href={favicon} />
+  <title>DoneDash</title>
 </svelte:head>
 
 {@render children()}
