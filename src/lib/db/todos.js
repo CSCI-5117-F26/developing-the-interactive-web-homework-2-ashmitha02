@@ -1,23 +1,34 @@
 import clientPromise from '#lib/mongodb.js';
+import { ObjectId } from 'mongodb';
 
-export async function getTodos(userId) {
+export async function getTodos(userId, completed = null, categoryId = null) {
   const client = await clientPromise;
   const db = client.db();
 
+  const filter = { userId };
+
+  if (completed !== null) {
+    filter.completed = completed;
+  }
+
+  if (categoryId) {
+    filter.categoryId = new ObjectId(categoryId);
+  }
+
   return db.collection('todos')
-    .find({ userId })
+    .find(filter)
     .sort({ createdAt: -1 })
     .toArray();
 }
 
-export async function createTodo(userId, title) {
+export async function createTodo(userId, title, categoryId = null) {
   const client = await clientPromise;
   const db = client.db();
 
   const todo = {
     title,
     completed: false,
-    categoryId: null,
+    categoryId: categoryId ? new ObjectId(categoryId) : null,
     userId,
     createdAt: new Date(),
     updatedAt: new Date()
@@ -34,7 +45,6 @@ export async function createTodo(userId, title) {
 export async function updateTodoStatus(userId, todoId, completed) {
   const client = await clientPromise;
   const db = client.db();
-  const { ObjectId } = await import('mongodb');
 
   return db.collection('todos').updateOne(
     {
@@ -53,7 +63,6 @@ export async function updateTodoStatus(userId, todoId, completed) {
 export async function deleteTodo(userId, todoId) {
   const client = await clientPromise;
   const db = client.db();
-  const { ObjectId } = await import('mongodb');
 
   return db.collection('todos').deleteOne({
     _id: new ObjectId(todoId),

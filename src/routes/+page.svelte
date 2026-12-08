@@ -14,6 +14,7 @@
 </svelte:head>
 
 <h1>Welcome to DoneDash</h1>
+
 <p>Organise your tasks and get things done.</p>
 
 <button onclick={signInWithGoogle}>

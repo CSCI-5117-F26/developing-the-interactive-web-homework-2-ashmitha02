@@ -10,6 +10,33 @@
 
 <p>Hello, {data.user.name}!</p>
 
+<h2>My Categories</h2>
+
+<form method="POST" action="?/createCategory">
+  <input
+    type="text"
+    name="name"
+    placeholder="New category name"
+    required
+  />
+  <button type="submit">Add Category</button>
+</form>
+
+{#each data.categories as category}
+  <div>
+    <strong>{category.name}</strong>
+
+    <form method="POST" action="?/deleteCategory">
+      <input
+        type="hidden"
+        name="categoryId"
+        value={category._id}
+      />
+      <button type="submit">Delete Category</button>
+    </form>
+  </div>
+{/each}
+
 <h2>My Tasks</h2>
 
 <form method="POST" action="?/create">
@@ -19,6 +46,13 @@
     placeholder="What do you need to do?"
     required
   />
+
+  <select name="categoryId">
+    <option value="">No category</option>
+    {#each data.categories as category}
+      <option value={category._id}>{category.name}</option>
+    {/each}
+  </select>
 
   <button type="submit">Add Task</button>
 </form>
@@ -52,6 +86,16 @@
           {todo.title}
         {/if}
       </span>
+
+      {#if todo.categoryId}
+        <span>
+          {data.categories.find(
+            (category) => category._id === todo.categoryId
+          )?.name ?? 'Uncategorised'}
+        </span>
+      {:else}
+        <span>Uncategorised</span>
+      {/if}
 
       <form method="POST" action="?/delete">
         <input type="hidden" name="todoId" value={todo._id} />
