@@ -1,4 +1,7 @@
+
 <script>
+  import Logout from '#lib/components/Logout.svelte';
+
   let { data, form } = $props();
 </script>
 
@@ -9,6 +12,8 @@
 <h1>Completed Tasks</h1>
 
 <p>Hello, {data.user.name}!</p>
+
+<Logout />
 
 <p>Here are the tasks you've completed.</p>
 

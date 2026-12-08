@@ -22,6 +22,16 @@ export async function getTodos(userId, completed = null, categoryId = null) {
     .toArray();
 }
 
+export async function getTodoById(userId, todoId) {
+  const client = await clientPromise;
+  const db = client.db();
+
+  return db.collection('todos').findOne({
+    _id: new ObjectId(todoId),
+    userId
+  });
+}
+
 export async function createTodo(userId, title, categoryId = null) {
   const client = await clientPromise;
   const db = client.db();
@@ -41,6 +51,24 @@ export async function createTodo(userId, title, categoryId = null) {
     ...todo,
     _id: result.insertedId
   };
+}
+
+export async function updateTodo(userId, todoId, title) {
+  const client = await clientPromise;
+  const db = client.db();
+
+  return db.collection('todos').updateOne(
+    {
+      _id: new ObjectId(todoId),
+      userId
+    },
+    {
+      $set: {
+        title,
+        updatedAt: new Date()
+      }
+    }
+  );
 }
 
 export async function updateTodoStatus(userId, todoId, completed) {

@@ -1,5 +1,7 @@
 
 <script>
+  import Logout from '#lib/components/Logout.svelte';
+
   let { data, form } = $props();
 </script>
 
@@ -10,6 +12,8 @@
 <h1>Welcome to DoneDash!</h1>
 
 <p>Hello, {data.user.name}!</p>
+
+<Logout />
 
 <h2>My Categories</h2>
 
@@ -67,7 +71,7 @@
 {:else}
   {#each data.todos as todo}
     <div>
-      <span>{todo.title}</span>
+      <a href={`/todo/${todo._id}`}>{todo.title}</a>
 
       {#if todo.categoryId}
         <span>

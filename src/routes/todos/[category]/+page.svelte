@@ -1,5 +1,6 @@
+
 <script>
-  let { data } = $props();
+  let { data, form } = $props();
 </script>
 
 <svelte:head>
@@ -17,12 +18,29 @@
   <a href="/done">Completed Tasks</a>
 </p>
 
+<h2>Add a task to {data.category.name}</h2>
+
+<form method="POST" action="?/create">
+  <input
+    type="text"
+    name="title"
+    placeholder="What do you need to do?"
+    required
+  />
+
+  <button type="submit">Add Task</button>
+</form>
+
+{#if form?.message}
+  <p>{form.message}</p>
+{/if}
+
 {#if data.todos.length === 0}
   <p>No active tasks in this category.</p>
 {:else}
   {#each data.todos as todo}
     <div>
-      <span>{todo.title}</span>
+      <a href={`/todo/${todo._id}`}>{todo.title}</a>
 
       <form method="POST" action="/todos?/toggle">
         <input type="hidden" name="todoId" value={todo._id} />
