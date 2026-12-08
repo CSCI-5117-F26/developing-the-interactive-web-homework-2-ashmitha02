@@ -1,3 +1,4 @@
+
 <script>
   let { data, form } = $props();
 </script>
@@ -24,7 +25,9 @@
 
 {#each data.categories as category}
   <div>
-    <strong>{category.name}</strong>
+    <a href={`/todos/${encodeURIComponent(category.name)}`}>
+      {category.name}
+    </a>
 
     <form method="POST" action="?/deleteCategory">
       <input
@@ -37,7 +40,11 @@
   </div>
 {/each}
 
-<h2>My Tasks</h2>
+<h2>My Active Tasks</h2>
+
+<p>
+  <a href="/done">View Completed Tasks</a>
+</p>
 
 <form method="POST" action="?/create">
   <input
@@ -62,7 +69,7 @@
 {/if}
 
 {#if data.todos.length === 0}
-  <p>You don't have any tasks yet. Add your first task!</p>
+  <p>You don't have any active tasks yet.</p>
 {:else}
   {#each data.todos as todo}
     <div>
@@ -71,21 +78,12 @@
         <input
           type="hidden"
           name="completed"
-          value={String(!todo.completed)}
+          value="true"
         />
-
-        <button type="submit">
-          {todo.completed ? 'Mark as active' : 'Mark as done'}
-        </button>
+        <button type="submit">Mark as Done</button>
       </form>
 
-      <span>
-        {#if todo.completed}
-          <s>{todo.title}</s>
-        {:else}
-          {todo.title}
-        {/if}
-      </span>
+      <span>{todo.title}</span>
 
       {#if todo.categoryId}
         <span>

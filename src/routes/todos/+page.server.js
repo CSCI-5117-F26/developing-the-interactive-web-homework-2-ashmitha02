@@ -1,3 +1,4 @@
+
 import { redirect, fail } from '@sveltejs/kit';
 import { ObjectId } from 'mongodb';
 
@@ -5,6 +6,7 @@ import {
   getTodos,
   createTodo,
   updateTodoStatus,
+  updateTodoCategory,
   deleteTodo
 } from '#lib/db/todos.js';
 
@@ -85,6 +87,44 @@ export const actions = {
     }
 
     await updateTodoStatus(locals.user.id, todoId, completed);
+
+    return { success: true };
+  },
+
+  changeCategory: async ({ request, locals }) => {
+    if (!locals.user) redirect(302, '/');
+
+    const formData = await request.formData();
+    const todoId = formData.get('todoId');
+    const categoryId = formData.get('categoryId');
+
+    if (!ObjectId.isValid(todoId)) {
+      return fail(400, { message: 'Invalid task.' });
+    }
+
+    if (categoryId && !ObjectId.isValid(categoryId)) {
+      return fail(400, { message: 'Invalid category.' });
+    }
+
+    if (categoryId) {
+      const client = await clientPromise;
+      const db = client.db();
+
+      const category = await db.collection('categories').findOne({
+        _id: new ObjectId(categoryId),
+        userId: locals.user.id
+      });
+
+      if (!category) {
+        return fail(400, { message: 'Category not found.' });
+      }
+    }
+
+    await updateTodoCategory(
+      locals.user.id,
+      todoId,
+      categoryId || null
+    );
 
     return { success: true };
   },

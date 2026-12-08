@@ -1,3 +1,4 @@
+
 import clientPromise from '#lib/mongodb.js';
 import { ObjectId } from 'mongodb';
 
@@ -54,6 +55,24 @@ export async function updateTodoStatus(userId, todoId, completed) {
     {
       $set: {
         completed,
+        updatedAt: new Date()
+      }
+    }
+  );
+}
+
+export async function updateTodoCategory(userId, todoId, categoryId) {
+  const client = await clientPromise;
+  const db = client.db();
+
+  return db.collection('todos').updateOne(
+    {
+      _id: new ObjectId(todoId),
+      userId
+    },
+    {
+      $set: {
+        categoryId: categoryId ? new ObjectId(categoryId) : null,
         updatedAt: new Date()
       }
     }
