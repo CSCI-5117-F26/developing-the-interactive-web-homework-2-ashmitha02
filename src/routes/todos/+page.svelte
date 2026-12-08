@@ -30,11 +30,7 @@
     </a>
 
     <form method="POST" action="?/deleteCategory">
-      <input
-        type="hidden"
-        name="categoryId"
-        value={category._id}
-      />
+      <input type="hidden" name="categoryId" value={category._id} />
       <button type="submit">Delete Category</button>
     </form>
   </div>
@@ -42,9 +38,7 @@
 
 <h2>My Active Tasks</h2>
 
-<p>
-  <a href="/done">View Completed Tasks</a>
-</p>
+<p><a href="/done">View Completed Tasks</a></p>
 
 <form method="POST" action="?/create">
   <input
@@ -73,16 +67,6 @@
 {:else}
   {#each data.todos as todo}
     <div>
-      <form method="POST" action="?/toggle">
-        <input type="hidden" name="todoId" value={todo._id} />
-        <input
-          type="hidden"
-          name="completed"
-          value="true"
-        />
-        <button type="submit">Mark as Done</button>
-      </form>
-
       <span>{todo.title}</span>
 
       {#if todo.categoryId}
@@ -94,6 +78,30 @@
       {:else}
         <span>Uncategorised</span>
       {/if}
+
+      <form method="POST" action="?/changeCategory">
+        <input type="hidden" name="todoId" value={todo._id} />
+
+        <select name="categoryId">
+          <option value="">Uncategorised</option>
+          {#each data.categories as category}
+            <option
+              value={category._id}
+              selected={category._id === todo.categoryId}
+            >
+              {category.name}
+            </option>
+          {/each}
+        </select>
+
+        <button type="submit">Change Category</button>
+      </form>
+
+      <form method="POST" action="?/toggle">
+        <input type="hidden" name="todoId" value={todo._id} />
+        <input type="hidden" name="completed" value="true" />
+        <button type="submit">Mark as Done</button>
+      </form>
 
       <form method="POST" action="?/delete">
         <input type="hidden" name="todoId" value={todo._id} />
