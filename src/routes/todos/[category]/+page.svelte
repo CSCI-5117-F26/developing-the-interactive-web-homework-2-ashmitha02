@@ -11,19 +11,17 @@
   <header class="dashboard-header">
     <div>
       <h1>{data.category.name}</h1>
-      <p>Hello, {data.user.name}!</p>
+      <p>Hello, {data.user.name}! Here are your tasks in this category.</p>
     </div>
-
-    <a href="/todos">Back to Dashboard</a>
   </header>
 
   <section class="dashboard-section">
     <div class="section-heading">
       <h2>Active Tasks</h2>
-      <a href="/done">Completed Tasks</a>
+      <a href="/todos">Back to Dashboard</a>
     </div>
 
-    <p>Tasks organised under {data.category.name}.</p>
+    <p>Manage the tasks organised under {data.category.name}.</p>
 
     <form method="POST" action="?/create" class="pure-form pure-form-stacked">
       <div class="form-row">
@@ -53,9 +51,19 @@
         {#each data.todos as todo}
           <li class="task-item">
             <div class="task-details">
-              <a class="task-title" href={`/todo/${todo._id}`}>
-                {todo.title}
-              </a>
+              <div class="task-title-row">
+  <span class="task-title">{todo.title}</span>
+
+  <a
+    class="edit-task-link"
+    href={`/todo/${todo._id}`}
+    aria-label={`Edit ${todo.title}`}
+    title="Edit task"
+  >
+    ✎
+  </a>
+</div>
+
               <span class="category-label">{data.category.name}</span>
             </div>
 
@@ -63,6 +71,7 @@
               <form method="POST" action="/todos?/toggle">
                 <input type="hidden" name="todoId" value={todo._id} />
                 <input type="hidden" name="completed" value="true" />
+
                 <button type="submit" class="pure-button pure-button-primary">
                   Mark as Done
                 </button>
@@ -70,6 +79,7 @@
 
               <form method="POST" action="/todos?/delete">
                 <input type="hidden" name="todoId" value={todo._id} />
+
                 <button type="submit" class="pure-button">
                   Delete
                 </button>

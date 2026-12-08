@@ -1,38 +1,27 @@
 
 <script>
-  import Logout from '#lib/components/Logout.svelte';
-
   let { data, form } = $props();
 </script>
 
 <svelte:head>
-  <title>DoneDash - {data.category.name} Completed Tasks</title>
+  <title>DoneDash - Completed Tasks</title>
 </svelte:head>
 
 <div class="page-container">
   <header class="dashboard-header">
     <div>
-      <h1>{data.category.name}</h1>
-      <p>Hello, {data.user.name}!</p>
+      <h1>Completed Tasks</h1>
+      <p>Hello, {data.user.name}! Look at everything you've accomplished.</p>
     </div>
-
-    <Logout />
   </header>
 
   <section class="dashboard-section">
     <div class="section-heading">
-      <h2>Completed Tasks</h2>
-      <a href={`/todos/${encodeURIComponent(data.category.name)}`}>
-        Active Tasks in {data.category.name}
-      </a>
+      <h2>Your Completed Tasks</h2>
+      <a href="/todos">Back to Dashboard</a>
     </div>
 
-    <p>Here are your completed tasks in this category. Great work!</p>
-
-    <p>
-      <a href="/todos">All Active Tasks</a> |
-      <a href="/done">All Completed Tasks</a>
-    </p>
+    <p>Here are all the tasks you've completed. Great work!</p>
 
     {#if form?.message}
       <p class="status-message">{form.message}</p>
@@ -40,7 +29,7 @@
 
     {#if data.todos.length === 0}
       <p class="empty-message">
-        No completed tasks in this category yet.
+        You haven't completed any tasks yet. Your completed tasks will appear here.
       </p>
     {:else}
       <ul class="task-list">
@@ -50,6 +39,7 @@
               <span class="task-title completed-task">
                 {todo.title}
               </span>
+
               <span class="category-label">Completed</span>
             </div>
 

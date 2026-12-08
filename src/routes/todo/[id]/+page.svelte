@@ -1,7 +1,5 @@
 
 <script>
-  import Logout from '#lib/components/Logout.svelte';
-
   let { data, form } = $props();
 </script>
 
@@ -13,18 +11,15 @@
   <header class="dashboard-header">
     <div>
       <h1>Task Details</h1>
-      <p>Hello, {data.user.name}!</p>
+      <p>View and manage your task.</p>
     </div>
-
-    <Logout />
   </header>
 
   <section class="dashboard-section">
-    <p>
-      <a href="/todos">← Back to Active Tasks</a>
-    </p>
-
-    <h2>Edit Your Task</h2>
+    <div class="section-heading">
+      <h2>Edit Task</h2>
+      <a href="/todos">← Back to Dashboard</a>
+    </div>
 
     <form method="POST" action="?/save" class="pure-form pure-form-stacked">
       <label for="title">Task description</label>
@@ -51,10 +46,11 @@
   </section>
 
   <section class="dashboard-section">
-    <h2>Category</h2>
+    <h2>Task Category</h2>
+    <p>Choose which category this task belongs to.</p>
 
     <form method="POST" action="?/changeCategory" class="pure-form pure-form-stacked">
-      <label for="categoryId">Choose a category</label>
+      <label for="categoryId">Select category</label>
 
       <select id="categoryId" name="categoryId">
         <option value="">Uncategorised</option>
@@ -70,7 +66,7 @@
       </select>
 
       <button type="submit" class="pure-button">
-        Change Category
+        Update Category
       </button>
     </form>
   </section>
